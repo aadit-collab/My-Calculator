@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Calculator</title>
+    <style>
+     h1 { color: rgb(0, 0, 0); }
+     p { color: rgb(0, 0, 0); 
+         font-size: 25px;      
+    }
+     button{ 
+      background-color: rgb(255, 255, 255);
+      font-size: 20px;
+      padding: 5px;
+      border-radius: 10px;
+    }
+    body{
+        background-color:rgb(255, 255, 255)
+            }
+      input{
+      background-color: rgb(255, 255, 255);
+      font-size: 20px;
+      padding: 5px;
+      border-radius: 10px;
+  }  
+    </style>
+  </head>
+   <body>
+    <h1>Welcome to the Calculator</h1>
+    <p>This is my first HTML project!</p>
+  <script>
+    function addition()  {
+      let x = Number(document.getElementById("num1").value);
+      let y = Number(document.getElementById("num2").value);
+      document.getElementById("result").textContent = x+y;   
+     }
+    function subtraction() {
+      let x = Number(document.getElementById("num1").value);
+      let y = Number(document.getElementById("num2").value);
+      document.getElementById("result").textContent = x-y; 
+    }  
+    function multiplication()  {
+      let x = Number(document.getElementById("num1").value);
+      let y = Number(document.getElementById("num2").value);
+      document.getElementById("result").textContent = x*y; 
+    }
+    function division() {
+      let x = Number(document.getElementById("num1").value);
+      let y = Number(document.getElementById("num2").value);
+         if (y === 0){
+        document.getElementById("result").textContent = "undefined"; 
+         }
+         else{
+       document.getElementById("result").textContent = x/y; 
+        }
+    }  
+    function press() {
+   document.getElementById("display").value = document.getElementById("display").value + "7";
+  }
+  function saveNote(){
+    let note = document.getElementById("notes").value;
+    localStorage.setItem("myNote", note);
+    alert("Saved")
+  }
+    </script>
+  <input id="num1" type="number">
+  <input id="num2" type="number">
+  <button onclick="addition()"> add </button>
+  <button onclick="subtraction()"> subtract </button>
+  <button onclick="multiplication()"> multiply </button>
+  <button onclick="division()"> divide </button>
+  <p id="result"></p>
+  <input id="display" type="text">
+  <button onclick="press()"> 7 </button>
+  <textarea id="notes"></textarea>
+  <button onclick="saveNote()">save</button>
+  <script>
+  document.getElementById("notes").value = localStorage.getItem("myNote");
+</script>
+  </body>
+</html>
