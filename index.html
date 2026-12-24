@@ -21,7 +21,13 @@
       font-size: 20px;
       padding: 5px;
       border-radius: 10px;
-  }  
+    }
+     #notes {
+     display: block;
+     margin-top: 40px;
+      width: 300px;
+     height: 100px;
+        }  
     </style>
   </head>
    <body>
@@ -53,8 +59,9 @@
        document.getElementById("result").textContent = x/y; 
         }
     }  
-    function press() {
-   document.getElementById("display").value = document.getElementById("display").value + "7";
+    
+    function press(digit) {
+   document.getElementById(box).value = document.getElementById(box).value + digit;
   }
   function saveNote(){
     let note = document.getElementById("notes").value;
@@ -62,15 +69,23 @@
     alert("Saved")
   }
     </script>
-  <input id="num1" type="number">
-  <input id="num2" type="number">
+<input id="num1" type="number" onfocus="box = 'num1'">
+<input id="num2" type="number" onfocus="box = 'num2'">
   <button onclick="addition()"> add </button>
   <button onclick="subtraction()"> subtract </button>
   <button onclick="multiplication()"> multiply </button>
   <button onclick="division()"> divide </button>
   <p id="result"></p>
-  <input id="display" type="text">
-  <button onclick="press()"> 7 </button>
+  <button onclick="press('0')"> 0 </button>
+  <button onclick="press('1')"> 1 </button>
+  <button onclick="press('2')"> 2 </button>
+  <button onclick="press('3')"> 3 </button>
+  <button onclick="press('4')"> 4 </button>
+  <button onclick="press('5')"> 5 </button>
+  <button onclick="press('6')"> 6 </button>
+  <button onclick="press('7')"> 7 </button>
+  <button onclick="press('8')"> 8 </button>
+  <button onclick="press('9')"> 9 </button>
   <textarea id="notes"></textarea>
   <button onclick="saveNote()">save</button>
   <script>
